@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fc">
+<title>AI社員3Dオフィス v2｜Gemini Notebook × GPT-6.3 Astra</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/office.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="world" aria-label="3Dオフィス" tabindex="0"></canvas>
+<div id="loading">
+  <div class="logo"></div><h1>AI社員3Dオフィス</h1>
+  <p>Gemini Notebook × GPT-6.3 Astra</p>
+  <progress max="9" value="0"></progress><small id="progress">オフィスを準備中…</small>
+</div>
+<button id="skip" class="glass" hidden>スキップ <i data-i="skip"></i></button>
+<main hidden>
+  <div id="labels"></div>
+  <header>
+    <div class="brand glass"><div class="logo"></div><div><strong>AI社員3Dオフィス</strong><small><b class="dot"></b><span id="currentMode">デモモード</span></small></div></div>
+    <form id="global" class="glass compose">
+      <i data-i="announce"></i>
+      <input id="command" maxlength="4000" autocomplete="off" placeholder="社長から全体指示を入力…" aria-label="社長から全体指示" required>
+      <button type="button" class="mic" title="音声入力" data-i="mic"></button>
+      <button class="send" title="全体指示を送信" data-i="send"></button>
+    </form>
+    <nav class="glass">
+      <button id="tasks" data-i="tasks" title="タスク一覧"><b hidden></b></button>
+      <button id="logs" data-i="chat" title="会話ログ"></button>
+      <button id="view" data-i="view" title="視点切替（V）"></button>
+      <button id="settings" data-i="settings" title="設定"></button>
+    </nav>
+  </header>
+  <div id="notice" class="glass" hidden role="status"><span></span><button id="listen">すぐ聞く</button><button data-i="close" title="通知を閉じる"></button></div>
+  <div id="map"><canvas width="360" height="360" aria-label="社員の位置と現在地"></canvas></div>
+  <div id="help" class="glass">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</span>
+    <span><kbd>Shift</kbd> 小走り</span><span><i data-i="mouse"></i> ドラッグで見回す</span>
+    <span><kbd>E</kbd> 話す</span><span><kbd>V</kbd> 視点切替</span>
+  </div>
+  <div id="stick"><div></div></div>
+  <button id="talk" hidden><kbd>E</kbd><span>で話しかける</span></button>
+  <section id="dialogue" hidden aria-label="社員と会話">
+    <div class="row"><i data-i="chat"></i><strong></strong><span class="dept"></span><button class="close" title="会話を閉じる" data-i="close"></button></div>
+    <div id="transcript" aria-live="polite" tabindex="0"></div>
+    <form id="direct" class="compose">
+      <button type="button" id="research" aria-pressed="false" title="会話と調査を切り替え"><i data-i="search"></i>調査</button>
+      <input id="message" maxlength="4000" placeholder="メッセージを入力…" aria-label="社員への指示" autocomplete="off" required>
+      <button type="button" class="mic" title="音声入力" data-i="mic"></button>
+      <button class="send" title="送信" data-i="send"></button>
+    </form>
+  </section>
+</main>
+<dialog id="drawer"><div class="row"><h2></h2><button class="close" title="閉じる" data-i="close"></button></div><div id="items"></div></dialog>
+<dialog id="config">
+  <div class="row"><h2>オフィス設定</h2><button class="close" title="閉じる" data-i="close"></button></div>
+  <form autocomplete="off">
+    <small id="active"></small>
+    <label class="option"><input type="radio" name="mode" value="demo"><span><b>デモモード</b><small>キー不要。端末内で担当を選び、回答例を作ります。</small></span></label>
+    <label class="option"><input type="radio" name="mode" value="gemini"><span><b>Gemini API 直結</b><small>ご自身のキーで Google API に依頼を送ります。</small></span></label>
+    <div id="geminiFields" hidden>
+      <label>APIキー<input type="password" name="key" autocomplete="new-password"></label>
+      <div class="row"><label>会話モデル<input name="chat"></label><label>調査モデル<input name="research"></label></div>
+      <label class="row"><input type="checkbox" name="search">Web検索を使用</label>
+    </div>
+    <label class="option"><input type="radio" name="mode" value="gas"><span><b>GAS ＋ スプレッドシート連携</b><small>名簿とタスクを同期し、会話と調査結果を記録します。</small></span></label>
+    <div id="gasFields" hidden>
+      <label>WebアプリURL<input name="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label>合言葉（ACCESS_TOKEN）<input type="password" name="token" autocomplete="new-password"></label>
+    </div>
+    <small id="privacy">キーと合言葉はこのブラウザのみに保存されます。</small>
+    <small id="speechInfo"></small><output id="feedback" role="status"></output>
+    <div class="row actions"><button type="button" id="test">接続テスト</button><button class="primary">保存</button></div>
+  </form>
+</dialog>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

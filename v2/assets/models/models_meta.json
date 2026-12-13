@@ -1,0 +1,155 @@
+{
+ "00_ceo": {
+  "scale": 1.83369,
+  "offset": [
+   0.0005,
+   0.8741,
+   0.0475
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   0.764,
+   1.72,
+   0.352
+  ],
+  "bytes": 1811824,
+  "tris": 73792
+ },
+ "01_reception": {
+  "scale": 1.83545,
+  "offset": [
+   -0.0003,
+   0.874,
+   0.0251
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   1.092,
+   1.72,
+   0.326
+  ],
+  "bytes": 1874152,
+  "tris": 74664
+ },
+ "02_strategy": {
+  "scale": 1.83938,
+  "offset": [
+   -0.0014,
+   0.8733,
+   0.0489
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   0.907,
+   1.72,
+   0.367
+  ],
+  "bytes": 1745476,
+  "tris": 70864
+ },
+ "03_marketing": {
+  "scale": 1.8378,
+  "offset": [
+   -0.0001,
+   0.873,
+   0.0374
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   1.122,
+   1.72,
+   0.355
+  ],
+  "bytes": 2132940,
+  "tris": 86968
+ },
+ "04_sales": {
+  "scale": 1.84589,
+  "offset": [
+   -0.0003,
+   0.8753,
+   0.0364
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   1.292,
+   1.72,
+   0.37
+  ],
+  "bytes": 1934136,
+  "tris": 78924
+ },
+ "05_ops": {
+  "scale": 1.83702,
+  "offset": [
+   0.0003,
+   0.8753,
+   0.0328
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   1.219,
+   1.72,
+   0.331
+  ],
+  "bytes": 2171188,
+  "tris": 88656
+ },
+ "06_data": {
+  "scale": 1.84036,
+  "offset": [
+   -0.0009,
+   0.8721,
+   0.0475
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   0.971,
+   1.72,
+   0.34
+  ],
+  "bytes": 1882324,
+  "tris": 75540
+ },
+ "07_hr": {
+  "scale": 1.83467,
+  "offset": [
+   -0.0009,
+   0.8744,
+   0.0339
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   1.084,
+   1.72,
+   0.341
+  ],
+  "bytes": 2156496,
+  "tris": 87622
+ },
+ "08_ai": {
+  "scale": 1.8292,
+  "offset": [
+   -0.0042,
+   0.8742,
+   0.0566
+  ],
+  "rotationY": 0,
+  "frontAxisRaw": "+Z",
+  "sizeAfter": [
+   0.532,
+   1.72,
+   0.364
+  ],
+  "bytes": 1933536,
+  "tris": 77560
+ }
+}
