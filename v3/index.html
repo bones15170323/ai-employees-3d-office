@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Office | AI社員 3Dオフィス v3（デモ版）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/office.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<body>
+<canvas aria-label="3Dオフィス"></canvas>
+<div id="loading" class="glass">オフィスを準備しています…</div>
+<header>
+<h1><svg viewBox="0 0 34 34" fill="currentColor"><path d="M1 29V13L8 9v20zm10 0V7l7-4v26zm10 0V6l7 4v19z"/></svg>AI Office</h1>
+<div class="glass" id="connect"><button id="status">接続確認中</button></div>
+</header>
+<section class="glass" id="settings" hidden></section>
+<aside class="glass" id="roster">
+<button id="team"><span>社員一覧</span><small>09</small><i></i></button>
+<div id="list"></div>
+</aside>
+<nav class="glass"></nav>
+<section class="glass" id="chat" hidden>
+<div class="row"><strong></strong><button id="close" aria-label="閉じる">×</button></div>
+<div id="log" aria-live="polite"></div>
+<form><textarea rows="2" maxlength="32000" placeholder="メッセージを入力…" required></textarea><button aria-label="送信">↑</button></form>
+</section>
+<script type="module" src="./js/main.js"></script>
+</body></html>
